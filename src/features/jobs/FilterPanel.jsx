@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { Filter, X, ArrowUpDown } from 'lucide-react'
+import { Filter, ArrowUpDown } from 'lucide-react'
 import { useState } from 'react'
 
 const statusOptions = ['Applied', 'Interviewing', 'Offer', 'Rejected']

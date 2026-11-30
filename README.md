@@ -1,75 +1,169 @@
-# Smart Job Tracker Dashboard
+# Smart Job Tracker
 
-A full-featured React application for managing job applications with advanced Framer Motion animations.
+[![CI](https://github.com/code-gamerr/Smart-Job-Tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/code-gamerr/Smart-Job-Tracker/actions/workflows/ci.yml)
+[![Deploy](https://github.com/code-gamerr/Smart-Job-Tracker/actions/workflows/deploy.yml/badge.svg)](https://github.com/code-gamerr/Smart-Job-Tracker/actions/workflows/deploy.yml)
 
-## Features
+A modern, feature-rich job application tracker built with React 18, Vite 8, and Framer Motion. Track your job search pipeline, visualize progress, and stay organized throughout your career journey.
 
-- **Dashboard Analytics** - View metrics, charts, and job search progress
-- **Job Management** - Add, edit, delete job applications with full validation
-- **Live Search** - Debounced search across company names and roles
-- **Advanced Filters** - Filter by status, platform, and location type
-- **Pipeline Tabs** - Quick-filter by application stage
-- **Bookmarks** - Save high-priority applications
-- **Sorting** - Sort by date, salary, or company name
-- **Animations** - Smooth Framer Motion transitions throughout
+🔗 **[Live Demo](https://code-gamerr.github.io/Smart-Job-Tracker/)**
 
-## Tech Stack
+## ✨ Features
 
-- React 18
-- React Router v6
-- Framer Motion v11
-- React Hook Form + Yup
-- Recharts
-- Tailwind CSS
-- Vite
+### Core Functionality
+- **📊 Dashboard Analytics** - Real-time metrics, charts, and application progress visualization
+- **📝 Job Management** - Add, edit, and delete job applications with comprehensive details
+- **🔍 Live Search** - Debounced search across company names and job roles
+- **🎯 Advanced Filters** - Multi-criteria filtering by status, platform, and location type
+- **📈 Pipeline Tracking** - Quick-filter tabs by application stage (Applied, Interviewing, Offer, Rejected)
+- **⭐ Bookmarks** - Mark and track high-priority applications
+- **🔄 Flexible Sorting** - Sort by application date, salary range, or company name
+- **💾 Local Persistence** - All data stored in browser localStorage (no backend required)
 
-## Getting Started
+### Design & UX
+- **🎨 Smooth Animations** - Polished Framer Motion transitions throughout the interface
+- **♿ Accessibility** - Full keyboard navigation, ARIA labels, and WCAG 2.1 AA compliance
+- **📱 Responsive Design** - Optimized for desktop, tablet, and mobile devices
+- **🎭 Motion Settings** - Respects `prefers-reduced-motion` for accessibility
 
-### Install Dependencies
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js 18+ and npm 10+
+
+### Installation
 
 ```bash
-npm install
-```
+# Clone the repository
+git clone https://github.com/code-gamerr/Smart-Job-Tracker.git
+cd Smart-Job-Tracker
 
-### Run Development Server
+# Install dependencies
+npm ci
 
-```bash
+# Start development server
 npm run dev
 ```
 
 The app will open at `http://localhost:3000`
 
-### Build for Production
+### Available Scripts
 
-```bash
-npm run build
-```
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start development server with hot reload |
+| `npm run build` | Build optimized production bundle |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | Run ESLint on source files |
+| `npm test` | Run test suite with Vitest |
+| `npm run test:watch` | Run tests in watch mode |
 
-## Project Structure
+## 🏗️ Tech Stack
+
+### Core
+- **[React 18](https://react.dev/)** - UI library with concurrent features
+- **[Vite 8](https://vite.dev/)** - Lightning-fast build tool and dev server
+- **[React Router 7](https://reactrouter.com/)** - Client-side routing
+
+### UI & Styling
+- **[Tailwind CSS 3](https://tailwindcss.com/)** - Utility-first CSS framework
+- **[Framer Motion 11](https://www.framer.com/motion/)** - Production-ready animation library
+- **[Recharts 2](https://recharts.org/)** - Composable charting library
+- **[Lucide React](https://lucide.dev/)** - Beautiful & consistent icons
+
+### Forms & Validation
+- **[React Hook Form 7](https://react-hook-form.com/)** - Performant form handling
+- **[Yup](https://github.com/jquense/yup)** - Schema validation
+
+### Testing
+- **[Vitest 5](https://vitest.dev/)** - Next generation testing framework
+- **[Testing Library](https://testing-library.com/)** - User-centric testing utilities
+- **[jsdom](https://github.com/jsdom/jsdom)** - DOM implementation for Node.js
+
+## 📂 Project Structure
 
 ```
 src/
-├── animations/          # Animation tokens and variants
+├── animations/          # Framer Motion animation tokens and variants
+│   ├── tokens.js       # Animation timing and easing constants
+│   └── variants.js     # Reusable animation variants
 ├── components/          # Reusable UI components
-├── context/            # Global state management
+│   ├── Layout.jsx      # Main layout wrapper
+│   └── ui/             # UI primitives (Button, Badge, Modal, etc.)
+├── context/            # React Context providers
+│   └── JobsContext.jsx # Global jobs state management
 ├── features/           # Feature-specific components
-│   └── jobs/          # Job application features
+│   └── jobs/          # Job application feature components
 ├── hooks/             # Custom React hooks
-└── pages/             # Route pages
+│   ├── useAnimatedCounter.js
+│   ├── useDebounce.js
+│   ├── useFilteredJobs.js
+│   └── usePipelineCounts.js
+├── pages/             # Route page components
+│   ├── Dashboard.jsx
+│   ├── JobsList.jsx
+│   ├── AddJob.jsx
+│   ├── EditJob.jsx
+│   └── Bookmarks.jsx
+├── test/              # Test configuration
+│   └── setup.js
+├── App.jsx            # Root application component
+├── main.jsx           # Application entry point
+└── index.css          # Global styles and Tailwind imports
 ```
 
-## Accessibility
+## 🧪 Testing
 
-- Keyboard navigation support
-- ARIA labels and live regions
-- Focus management
-- Respects `prefers-reduced-motion`
-- WCAG 2.1 AA compliant
+The project includes comprehensive test coverage for core features:
 
-## Data Persistence
+- **Context Tests** - JobsContext reducer and state management
+- **Hook Tests** - useFilteredJobs and usePipelineCounts logic
+- **21 total test cases** covering filtering, sorting, bookmarking, and data persistence
 
-All data is stored in browser localStorage. No backend required.
+```bash
+# Run all tests
+npm test
 
-## License
+# Run tests in watch mode during development
+npm run test:watch
+```
 
-MIT
+## 🔒 Security
+
+- **Secret Scanning** - Automated gitleaks checks in CI
+- **Dependency Audits** - npm audit runs on every push
+- **Zero High/Critical Vulnerabilities** - Maintained clean security posture
+- **Regular Updates** - Dependencies kept current with security patches
+
+## 🌐 Deployment
+
+The app automatically deploys to GitHub Pages on every push to `main`:
+
+1. CI runs tests, linting, and security checks
+2. Build creates optimized production bundle
+3. GitHub Actions deploys to Pages with proper SPA routing
+
+**Note:** After merging, enable GitHub Pages in repository settings:
+- Go to Settings → Pages
+- Set Source to "GitHub Actions"
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+MIT License - feel free to use this project for personal or commercial purposes.
+
+## 🙏 Acknowledgments
+
+- Icons by [Lucide](https://lucide.dev/)
+- Animations powered by [Framer Motion](https://www.framer.com/motion/)
+- UI styling with [Tailwind CSS](https://tailwindcss.com/)
+
+---
+
+Made with ❤️ for job seekers everywhere. Good luck with your applications! 🎉

@@ -1,4 +1,4 @@
-import { springs, easings, durations } from './tokens'
+import { springs } from './tokens'
 
 export const fadeInUp = {
   initial: { opacity: 0, y: 30 },

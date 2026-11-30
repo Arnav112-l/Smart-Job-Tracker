@@ -37,10 +37,11 @@ export function useFilteredJobs(jobs, filters, searchQuery, sortBy) {
               ? new Date(a.appliedDate) - new Date(b.appliedDate)
               : new Date(b.appliedDate) - new Date(a.appliedDate)
           
-          case 'salary':
+          case 'salary': {
             const salaryA = (a.salaryMin + a.salaryMax) / 2
             const salaryB = (b.salaryMin + b.salaryMax) / 2
             return sortBy.direction === 'asc' ? salaryA - salaryB : salaryB - salaryA
+          }
           
           case 'companyName':
             return sortBy.direction === 'asc'

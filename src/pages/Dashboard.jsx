@@ -1,11 +1,11 @@
-import { motion, useMotionValue, useTransform } from 'framer-motion'
+import { motion, useTransform } from 'framer-motion'
 import { useJobs } from '../context/JobsContext'
 import { usePipelineCounts } from '../hooks/usePipelineCounts'
 import { useAnimatedCounter } from '../hooks/useAnimatedCounter'
 import { PageWrapper } from '../components/ui/PageWrapper'
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 import { Briefcase, Calendar, CheckCircle, XCircle } from 'lucide-react'
-import { format, startOfMonth } from 'date-fns'
+import { format } from 'date-fns'
 
 function MetricCard({ title, value, icon: Icon, delay }) {
   const count = useAnimatedCounter(value)

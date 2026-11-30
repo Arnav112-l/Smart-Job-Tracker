@@ -30,7 +30,7 @@ function jobsReducer(state, action) {
         bookmarks: state.bookmarks.filter(id => id !== action.payload)
       }
     
-    case 'TOGGLE_BOOKMARK':
+    case 'TOGGLE_BOOKMARK': {
       const isBookmarked = state.bookmarks.includes(action.payload)
       return {
         ...state,
@@ -38,6 +38,7 @@ function jobsReducer(state, action) {
           ? state.bookmarks.filter(id => id !== action.payload)
           : [...state.bookmarks, action.payload]
       }
+    }
     
     case 'SET_BOOKMARKS':
       return { ...state, bookmarks: action.payload }
