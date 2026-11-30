@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { AnimatePresence, MotionConfig } from 'framer-motion'
+import { MotionConfig } from 'framer-motion'
 import { JobsProvider } from './context/JobsContext'
 import { Layout } from './components/Layout'
 import { Dashboard } from './pages/Dashboard'

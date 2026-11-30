@@ -9,7 +9,6 @@ import { JobCard } from '../features/jobs/JobCard'
 import { SearchBar } from '../features/jobs/SearchBar'
 import { FilterPanel } from '../features/jobs/FilterPanel'
 import { PipelineTabs } from '../features/jobs/PipelineTabs'
-import { springs } from '../animations/tokens'
 
 export function JobsList() {
   const { state } = useJobs()
